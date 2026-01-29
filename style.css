@@ -1,12 +1,21 @@
+:root {
+  --accent: #f2a1b3;   /* pink/peach */
+  --accent-soft: rgba(242, 161, 179, 0.35);
+  --bg-main: #3b2616;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: #000;
-  color: #fff;
+  background: radial-gradient(
+    circle at center,
+    #6d2ea0 0%,
+    #2b1841 70%
+  );
 }
+
 
 #boot-screen {
   height: 100vh;
@@ -32,13 +41,6 @@ body {
 
 
 /* MAIN GUI */
-#gui {
-  display: flex;
-  height: 100vh;
-  width: 100vw;
-  background: #0b0b0b;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
 
 /* SIDEBAR */
 .sidebar {
@@ -66,11 +68,6 @@ body {
 }
 
 /* CONTENT AREA */
-.content {
-  flex: 1;
-  padding: 30px;
-  overflow-y: auto;
-}
 
 .content h1 {
   margin-top: 0;
@@ -92,11 +89,181 @@ body {
   opacity: 0;
 }
 
-#gui {
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
 #gui.show {
   opacity: 1;
+}
+
+/* ===== DESKTOP ===== */
+
+#desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== DOCK ===== */
+
+#dock {
+  position: fixed;
+  top: auto;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  padding: 8px 14px;
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid #333;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+}
+
+#dock img {
+  width: 22px;
+  height: 22px;
+
+  filter: brightness(0) saturate(100%) invert(72%)
+          sepia(25%) saturate(1200%) hue-rotate(300deg);
+
+  opacity: 0.9;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#dock a:hover img {
+  transform: translateY(-8px) scale(1.18);
+  opacity: 1;
+  filter:
+    brightness(0) saturate(100%) invert(75%)
+    sepia(30%) saturate(1500%)
+    hue-rotate(305deg)
+    drop-shadow(0 0 6px var(--accent-soft));
+}
+
+/* ===== WINDOW ===== */
+
+.wm-window {
+  position: absolute;
+  width: 420px;
+  height: 300px;
+  background: rgba(216, 129, 71, 0.96);
+  border: 1px solid #3a2616;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.window-header {
+  background: linear-gradient(
+    to right,
+    #76b82a,
+    #909c1f
+  );
+}
+
+
+.window-buttons {
+  display: flex;
+  gap: 6px;
+  margin-right: 10px;
+}
+
+.window-buttons .btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.window-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  color: #000000;
+}
+
+.window-content {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ===== WM HARD OVERRIDES (DO NOT REMOVE) ===== */
+
+#gui {
+  display: block !important;
+}
+
+.window {
+  position: absolute !important;
+
+  width: 420px !important;
+  height: 300px !important;
+  min-width: 420px !important;
+  min-height: 300px !important;
+  max-width: 420px !important;
+  max-height: 300px !important;
+
+  inset: auto !important;
+}
+
+.home {
+  text-align: center;
+  padding-top: 20px;
+}
+
+.home h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.home .subtitle {
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.launcher {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.launcher button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.launcher button:hover {
+  color: var(--accent);
+}
+
+/* Boot screen visible initially */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+}
+
+/* GUI hidden initially */
+#gui {
+  display: none;
+}
+
+/* Dock hidden initially */
+#dock {
+  display: none;
 }

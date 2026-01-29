@@ -1,3 +1,52 @@
+import aboutSection from "./sections/about.js";
+import projectsSection from "./sections/projects.js";
+import resumeSection from "./sections/resume.js";
+import contactSection from "./sections/contact.js";
+
+const desktop = document.getElementById("desktop");
+
+let topZ = 10;
+
+// ----- WINDOW CREATION LOGIC -----
+function createWindow(title, contentHTML, x, y) {
+  const win = document.createElement("div");
+  win.className = "wm-window";
+
+  const winWidth = 420;
+  const winHeight = 300;
+
+  const centerX = Math.max(
+    (window.innerWidth - winWidth) / 2,
+    20
+  );
+  const centerY = Math.max(
+    (window.innerHeight - winHeight) / 2,
+    20
+  );
+
+  win.style.left = (x ?? centerX) + "px";
+  win.style.top = (y ?? centerY) + "px";
+
+  win.innerHTML = `
+    <div class="window-header">
+      <div class="window-buttons">
+        <span class="btn close"></span>
+        <span class="btn min"></span>
+        <span class="btn max"></span>
+      </div>
+      <div class="window-title">${title}</div>
+    </div>
+    <div class="window-content">
+      ${contentHTML}
+    </div>
+  `;
+
+  desktop.appendChild(win);
+  return win;
+}
+
+
+
 // ----- BOOT SCREEN LOGIC (ASCII + BOOT LINES) -----
 
 const bootText = document.getElementById("boot-text");
@@ -117,6 +166,11 @@ function startBoot() {
 
 startBoot();
 
+// END OF INTRO
+bootScreen.style.display = "none";
+gui.style.display = "block";
+document.getElementById("dock").style.display = "flex";
+
 
 
 // ----- GUI CONTENT LOGIC -----
@@ -125,40 +179,10 @@ const content = document.getElementById("content");
 const buttons = document.querySelectorAll(".sidebar button");
 
 const sections = {
-  about: `
-    <h1>About Me</h1>
-    <p>
-      Hi, I'm Nitish Yadav.<br><br>
-      I am a backend-focused developer interested in security,
-      networking, and building real-world systems.
-    </p>
-  `,
-
-  projects: `
-    <h1>Projects</h1>
-    <p>
-      • DDoS Monitoring System (FastAPI)<br>
-      • Network Traffic Analysis Tools<br>
-      • Security Automation Scripts
-    </p>
-  `,
-
-  resume: `
-    <h1>Resume</h1>
-    <p>
-      <a href="resume.pdf" target="_blank" style="color:#00ff9c;">
-        Download Resume
-      </a>
-    </p>
-  `,
-
-  contact: `
-    <h1>Contact</h1>
-    <p>
-      Email: formalitiesonly22@gmail.com<br>
-      GitHub: github.com/nitishyadav6504
-    </p>
-  `
+  about: aboutSection,
+  projects: projectsSection,
+  resume: resumeSection,
+  contact: contactSection,
 };
 
 buttons.forEach(button => {
@@ -167,3 +191,22 @@ buttons.forEach(button => {
     content.innerHTML = sections[section];
   });
 });
+
+createWindow(
+  "Home",
+  `
+    <div class="home">
+      <h1>hi! I'm Nitish</h1>
+      <p class="subtitle">software engineer</p>
+
+      <div class="launcher">
+        <button data-app="about">👤<span>About</span></button>
+        <button data-app="work">💼<span>Work</span></button>
+        <button data-app="resume">📄<span>Resume</span></button>
+        <button data-app="faq">❓<span>FAQ</span></button>
+        <button data-app="contact">✉️<span>Contact</span></button>
+      </div>
+    </div>
+  `
+);
+
