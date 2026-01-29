@@ -195,10 +195,6 @@ body {
 
 /* ===== WM HARD OVERRIDES (DO NOT REMOVE) ===== */
 
-#gui {
-  display: block !important;
-}
-
 .window {
   position: absolute !important;
 
@@ -256,11 +252,6 @@ body {
   inset: 0;
   background: #000;
   z-index: 9999;
-}
-
-/* GUI hidden initially */
-#gui {
-  display: none;
 }
 
 /* Dock hidden initially */

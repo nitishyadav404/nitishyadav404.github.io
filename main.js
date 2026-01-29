@@ -116,7 +116,6 @@ let charIndex = 0;
 let lineIndex = 0;
 
 
-
 /* TYPE BOOT LINES */
 function typeBootLines() {
   if (lineIndex >= bootLines.length) {
@@ -124,12 +123,33 @@ function typeBootLines() {
   // fade out boot screen
   bootScreen.classList.add("fade-out");
 
-  // show GUI and fade it in
-  setTimeout(() => {
-    bootScreen.style.display = "none";
-    gui.hidden = false;
-    gui.classList.add("show");
-  }, 450);
+setTimeout(() => {
+  bootScreen.style.display = "none";
+  gui.hidden = false;
+  gui.classList.add("show");
+  document.getElementById("dock").style.display = "flex";
+
+  // CREATE HOME WINDOW HERE (AFTER INTRO)
+  createWindow(
+    "Home",
+    `
+      <div class="home">
+        <h1>hi! I'm Nitish</h1>
+        <p class="subtitle">software engineer</p>
+
+        <div class="launcher">
+          <button data-app="about">👤<span>About</span></button>
+          <button data-app="work">💼<span>Work</span></button>
+          <button data-app="resume">📄<span>Resume</span></button>
+          <button data-app="faq">❓<span>FAQ</span></button>
+          <button data-app="contact">✉️<span>Contact</span></button>
+        </div>
+      </div>
+    `
+  );
+
+}, 450);
+
 }, 200);
 
     return;
@@ -166,12 +186,6 @@ function startBoot() {
 
 startBoot();
 
-// END OF INTRO
-bootScreen.style.display = "none";
-gui.style.display = "block";
-document.getElementById("dock").style.display = "flex";
-
-
 
 // ----- GUI CONTENT LOGIC -----
 
@@ -191,22 +205,4 @@ buttons.forEach(button => {
     content.innerHTML = sections[section];
   });
 });
-
-createWindow(
-  "Home",
-  `
-    <div class="home">
-      <h1>hi! I'm Nitish</h1>
-      <p class="subtitle">software engineer</p>
-
-      <div class="launcher">
-        <button data-app="about">👤<span>About</span></button>
-        <button data-app="work">💼<span>Work</span></button>
-        <button data-app="resume">📄<span>Resume</span></button>
-        <button data-app="faq">❓<span>FAQ</span></button>
-        <button data-app="contact">✉️<span>Contact</span></button>
-      </div>
-    </div>
-  `
-);
 
