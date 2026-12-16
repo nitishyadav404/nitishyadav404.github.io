@@ -135,7 +135,7 @@ setTimeout(() => {
     `
       <div class="home">
         <h1>hi! I'm Nitish</h1>
-        <p class="subtitle">software engineer</p>
+        <p class="subtitle">CS Grad. Student</p>
 
         <div class="launcher">
           <button data-app="about">👤<span>About</span></button>
